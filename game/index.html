@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainspell — link words, chain the last letter</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">CHAIN<span>SPELL</span></div>
+    <div class="stat"><label>TIME</label><strong id="timer">1:30</strong></div>
+    <div class="stat"><label>SCORE</label><strong id="score">0</strong></div>
+    <div class="stat"><label>BEST</label><strong id="best">0</strong></div>
+  </header>
+
+  <main id="board">
+    <section id="grid-wrap">
+      <div id="grid" aria-label="Letter grid"></div>
+      <div id="wordbar">
+        <div id="current-word" aria-live="polite">Pick tiles to spell a word</div>
+        <div id="word-points"></div>
+      </div>
+      <div id="actions">
+        <button id="btn-submit" type="button">Submit ⏎</button>
+        <button id="btn-clear" type="button">Clear ⎋</button>
+        <button id="btn-shuffle" type="button">Shuffle <span id="shuffle-left">1</span></button>
+        <button id="btn-skip" type="button">Skip chain <span id="skip-left">2</span></button>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside id="side">
+      <div id="chain-card">
+        <label id="chain-label">FIRST WORD — ANY LETTER</label>
+        <div id="chain-need">?</div>
+        <div id="chain-mult">Chain ×1</div>
+      </div>
+      <div id="found-card">
+        <h2>Words found <span id="found-count">0</span></h2>
+        <ol id="found-list"></ol>
+      </div>
+      <div id="hint-card">
+        <h2>How the twist works</h2>
+        <p>Every word after the first must <strong>start with the last letter</strong> of the word before it. Each chained word raises your multiplier — up to ×5. A <span class="gold-dot">★</span> tile doubles its letter.</p>
+      </div>
+    </aside>
+  </main>
+
+  <div id="overlay" class="show">
+    <div id="panel">
+      <h1>CHAIN<span>SPELL</span></h1>
+      <p class="tagline">A word game with a chain reaction: every word you spell decides how the next one must begin.</p>
+      <div class="rules">
+        <div><strong>1 · Spell words</strong><span>Click or drag across touching tiles (any direction). Words are 3+ letters and must be real words.</span></div>
+        <div><strong>2 · Chain the last letter</strong><span>After your first word, each new word must start with the last letter of the previous word. Chain them to raise the multiplier: ×2, ×3, ×4, ×5.</span></div>
+        <div><strong>3 · Beat the clock</strong><span>You have 90 seconds. Longer words and rarer letters score more. Gold ★ tiles double a letter.</span></div>
+      </div>
+      <div class="controls">
+        <div><strong>Mouse</strong><span>click tiles to pick them, click again to undo</span></div>
+        <div><strong>Keyboard</strong><span>type a letter to pick a matching tile · Enter submits · Esc clears</span></div>
+        <div><strong>Shuffle ×1</strong><span>fresh letters, chain kept</span></div>
+        <div><strong>Skip ×2</strong><span>break the chain and start over at ×1</span></div>
+      </div>
+      <button id="btn-start" type="button">Start playing</button>
+      <p class="fine">No install, no network — the whole game runs from this page.</p>
+    </div>
+  </div>
+
+  <div id="over" class="hidden">
+    <div id="over-panel">
+      <h1>TIME'S UP!</h1>
+      <div id="final-score">0</div>
+      <p class="over-label">final score</p>
+      <dl id="over-stats"></dl>
+      <button id="btn-again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
